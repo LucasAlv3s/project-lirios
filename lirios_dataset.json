@@ -1,0 +1,74 @@
+[
+    {
+      "id": 1,
+      "especie": "Lilium candidum (Lírio Branco)",
+      "medidas": {
+        "comprimento_petala": 12.4,
+        "largura_petala": 3.5,
+        "altura_caule": 85.2,
+        "diametro_bulbo": 5.1
+      },
+      "origem": "Região Mediterrânea",
+      "ph_solo_ideal": 7.5
+    },
+    {
+      "id": 2,
+      "especie": "Lilium candidum (Lírio Branco)",
+      "medidas": {
+        "comprimento_petala": 11.9,
+        "largura_petala": 3.2,
+        "altura_caule": 82.1,
+        "diametro_bulbo": 4.8
+      },
+      "origem": "Região Mediterrânea",
+      "ph_solo_ideal": 7.4
+    },
+    {
+      "id": 3,
+      "especie": "Lilium martagon (Lírio Martagon)",
+      "medidas": {
+        "comprimento_petala": 4.5,
+        "largura_petala": 1.8,
+        "altura_caule": 110.5,
+        "diametro_bulbo": 3.2
+      },
+      "origem": "Europa Central",
+      "ph_solo_ideal": 6.5
+    },
+    {
+      "id": 4,
+      "especie": "Lilium martagon (Lírio Martagon)",
+      "medidas": {
+        "comprimento_petala": 4.8,
+        "largura_petala": 2.0,
+        "altura_caule": 115.0,
+        "diametro_bulbo": 3.5
+      },
+      "origem": "Europa Central",
+      "ph_solo_ideal": 6.8
+    },
+    {
+      "id": 5,
+      "especie": "Lilium longiflorum (Lírio de Páscoa)",
+      "medidas": {
+        "comprimento_petala": 15.2,
+        "largura_petala": 4.1,
+        "altura_caule": 95.8,
+        "diametro_bulbo": 6.0
+      },
+      "origem": "Ilhas Ryukyu (Japão)",
+      "ph_solo_ideal": 6.2
+    },
+    {
+      "id": 6,
+      "especie": "Lilium longiflorum (Lírio de Páscoa)",
+      "medidas": {
+        "comprimento_petala": 14.8,
+        "largura_petala": 3.9,
+        "altura_caule": 92.4,
+        "diametro_bulbo": 5.7
+      },
+      "origem": "Ilhas Ryukyu (Japão)",
+      "ph_solo_ideal": 6.0
+    }
+  ]

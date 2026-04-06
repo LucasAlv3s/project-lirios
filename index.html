@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilium Analytics | Botânica & Dados</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Estilos Globais */
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background-color: #fafbf9; 
+            color: #333; 
+            margin: 0; 
+            line-height: 1.6;
+        }
+        
+        header { 
+            background: linear-gradient(135deg, #a4c639, #6b8e23);
+            color: white; 
+            padding: 3rem 1rem 6rem;
+            text-align: center; 
+            position: relative;
+        }
+
+        header h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 300; }
+        header p { opacity: 0.9; font-size: clamp(0.9rem, 3vw, 1.1rem); }
+
+        .hero-image-container {
+            max-width: 940px;
+            margin: -50px auto 20px;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: clamp(200px, 40vh, 380px); /* Altura fluida */
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 4px solid white;
+            display: block;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto 40px; padding: 0 15px; }
+        
+        .card { 
+            background: white; 
+            padding: clamp(15px, 4vw, 30px); 
+            border-radius: 15px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+            margin-bottom: 20px; 
+            border-top: 5px solid #a4c639;
+        }
+
+        /* O PULO DO GATO: Grid Responsivo */
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); 
+            gap: 20px; 
+        }
+        
+        canvas { width: 100% !important; height: 300px !important; }
+
+        footer { 
+            text-align: center; 
+            padding: 25px; 
+            font-size: 0.85rem; 
+            background: #f1f4f1; 
+            color: #666;
+        }
+
+        /* Ajustes finos para telas muito pequenas (iPhone SE, etc) */
+        @media (max-width: 480px) {
+            header { padding: 2rem 1rem 4rem; }
+            .hero-image-container { margin-top: -30px; }
+            .card h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Análise Morfométrica: Gênero <i>Lilium</i></h1>
+    <p>Uma exploração estatística de dados botânicos reais</p>
+</header>
+
+<div class="hero-image-container">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS201Ax0K6mFlnfVURurCAJsUMjfvUkws8bg&s" 
+         alt="Lírios Brancos Reais Florescendo" 
+         class="hero-image">
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Visão Geral da Investigação</h2>
+        <p>Projeto em Ciência de Dados investiga as variações físicas e geográficas de espécies selecionadas do gênero <i>Lilium</i> (Lírios). Ao analisar métricas reais como o comprimento das pétalas e as origens geográficas, buscamos identificar padrões matemáticos que definem a morfologia dessas flores fascinantes.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="card">
+            <h2>Média de Comprimento da Pétala</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 20px; color: #888;">Comparação entre espécies (em cm).</p>
+            <canvas id="chartBarras"></canvas>
+        </div>
+        <div class="card">
+            <h2>Distribuição Geográfica das Amostras</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 20px; color: #888;">Origem regional dos lírios analisados.</p>
+            <canvas id="chartPizza"></canvas>
+        </div>
+        <div class="card">
+            <h2>Correlação: Comprimento vs Largura</h2>
+            <p style="font-size: 0.8rem; color: #888;">Análise bidimensional das pétalas.</p>
+            <canvas id="chartDispersao"></canvas>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Projeto de Ciência de Dados | Desenvolvido para o <b>Estudo de Botânica Computacional</b>
+</footer>
+
+<script>
+    // Dados organizados de forma clara e profissional
+    const dadosBotânicos = [
+        { especie: "Lírio Branco", cientifico: "Lilium candidum", medida: 12.4, origem: "Mediterrâneo" },
+        { especie: "Lírio Martagon", cientifico: "Lilium martagon", medida: 4.5, origem: "Europa" },
+        { especie: "Lírio de Páscoa", cientifico: "Lilium longiflorum", medida: 15.0, origem: "Ásia" }
+    ];
+
+    function inicializarDashboard() {
+        try {
+            if (typeof Chart === 'undefined') throw new Error();
+
+            // GRÁFICO DE BARRAS - CORRIGIDO
+            new Chart(document.getElementById('chartBarras'), {
+                type: 'bar',
+                data: {
+                    labels: dadosBotânicos.map(d => d.especie), // Pega os nomes exatos: Branco, Martagon, Páscoa
+                    datasets: [{
+                        label: 'Comprimento da Pétala (cm)',
+                        data: dadosBotânicos.map(d => d.medida), // Pega as medidas: 12.4, 4.5, 15.0
+                        backgroundColor: ['#a4c639', '#6b8e23', '#4d6d2b'],
+                        borderRadius: 8
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, max: 18 } } // Escala fixa para evitar distorção visual
+                }
+            });
+
+            // GRÁFICO DE PIZZA - CORRIGIDO
+            new Chart(document.getElementById('chartPizza'), {
+                type: 'doughnut',
+                data: {
+                    labels: dadosBotânicos.map(d => d.origem),
+                    datasets: [{
+                        data: [1, 1, 1], // Distribuição igualitária das amostras
+                        backgroundColor: ['#a4c639', '#81c784', '#2e7d32'],
+                        borderWidth: 2
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+        } catch (e) {
+            console.error("Erro visual: Verifique a conexão com o Chart.js");
+        }
+        const ctxScatter = document.getElementById('chartDispersao').getContext('2d');
+        new Chart(ctxScatter, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Amostras de Lírios',
+                    data: [
+                        { x: 12.4, y: 3.5 }, // Branco
+                        { x: 4.5, y: 1.8 },  // Martagon
+                        { x: 15.2, y: 4.1 }, // Páscoa
+                        { x: 11.9, y: 3.2 }, // Outro Branco
+                        { x: 14.8, y: 3.9 }  // Outro de Páscoa
+                    ],
+                    backgroundColor: '#6b8e23'
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Comprimento (cm)' } },
+                    y: { title: { display: true, text: 'Largura (cm)' } }
+                }
+            }
+        });
+    }
+
+    window.onload = inicializarDashboard;
+</script>
+
+</body>
+</html>
